@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import type { CarStore, SearchFilters, SoldComps, StoreStats, FacetCoverage } from './store.js';
 import { FACETS } from '../core/facets.js';
 import { buildFacetPredicates } from './filter.js';
+import { pgConnectionConfig } from './pg-ssl.js';
 import { INSERT_COLUMNS, insertValues, updateAssignments, rowToListing, postgresMigrations } from './columns.js';
 import type { Listing, PriceKind, RejectedListing } from '../core/types.js';
 import type { DedupeGroup } from '../core/dedupe.js';
@@ -27,10 +28,9 @@ export class PostgresStore implements CarStore {
 
   constructor(connectionString: string) {
     this.pool = new pg.Pool({
-      connectionString,
-      // Neon and Cloud SQL both terminate TLS with certificates the default
-      // Node trust store does not always carry in a slim container image.
-      ssl: /localhost|127\.0\.0\.1/.test(connectionString) ? false : { rejectUnauthorized: false },
+      // The server certificate is verified; see pg-ssl.ts for the private-CA
+      // and opt-out settings.
+      ...pgConnectionConfig(connectionString),
       max: 10,
       idleTimeoutMillis: 30000,
     });

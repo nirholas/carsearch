@@ -1,5 +1,6 @@
 import { Pool } from 'pg';
 import { PlausibilityModel } from '../src/core/normalize.js';
+import { pgConnectionConfig } from '../src/store/pg-ssl.js';
 
 /**
  * Removes listings whose price is impossible for the car, judged against the
@@ -48,7 +49,7 @@ interface Row {
 }
 
 async function main() {
-  const pool = new Pool({ connectionString: url });
+  const pool = new Pool(pgConnectionConfig(url));
   const { rows } = await pool.query<Row>(
     'SELECT id, make, model, year, price, price_kind, title_status, source_id, mileage FROM listings WHERE price IS NOT NULL',
   );

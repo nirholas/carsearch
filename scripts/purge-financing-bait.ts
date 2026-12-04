@@ -1,5 +1,6 @@
 import { Pool } from 'pg';
 import { isFinancingBait, isImpossiblePriceForAge } from '../src/core/normalize.js';
+import { pgConnectionConfig } from '../src/store/pg-ssl.js';
 
 /**
  * Removes rows whose price is a down payment rather than the car's price.
@@ -17,7 +18,7 @@ import { isFinancingBait, isImpossiblePriceForAge } from '../src/core/normalize.
 const dryRun = process.argv.includes('--dry-run');
 const url = process.env.DATABASE_URL;
 if (!url) throw new Error('DATABASE_URL is required');
-const pool = new Pool({ connectionString: url });
+const pool = new Pool(pgConnectionConfig(url));
 
 const { rows } = await pool.query<{ id: string; title: string; price: number | null; year: number | null; source_id: string }>(
   'SELECT id, title, price, year, source_id FROM listings WHERE price IS NOT NULL',

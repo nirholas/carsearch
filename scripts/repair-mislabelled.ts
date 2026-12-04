@@ -1,6 +1,7 @@
 import { Pool } from 'pg';
 import { parseMake, parseModel } from '../src/core/normalize.js';
 import { loadVocabulary } from '../src/nl/vocabulary.js';
+import { pgConnectionConfig } from '../src/store/pg-ssl.js';
 
 /**
  * Repairs rows whose recorded model contradicts their own title.
@@ -23,7 +24,7 @@ import { loadVocabulary } from '../src/nl/vocabulary.js';
 const dryRun = process.argv.includes('--dry-run');
 const url = process.env.DATABASE_URL;
 if (!url) throw new Error('DATABASE_URL is required');
-const pool = new Pool({ connectionString: url });
+const pool = new Pool(pgConnectionConfig(url));
 const vocab = loadVocabulary();
 
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');

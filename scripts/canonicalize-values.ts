@@ -1,6 +1,7 @@
 import { Pool } from 'pg';
 import { canonicalBodyType, canonicalFuelType, canonicalColor, blankToNull } from '../src/core/canonical.js';
 import { canonicalMake } from '../src/core/normalize.js';
+import { pgConnectionConfig } from '../src/store/pg-ssl.js';
 
 /**
  * Brings values already in the index up to one spelling each.
@@ -17,7 +18,7 @@ const dryRun = process.argv.includes('--dry-run');
 const verbose = process.argv.includes('--verbose');
 const url = process.env.DATABASE_URL;
 if (!url) throw new Error('DATABASE_URL is required');
-const pool = new Pool({ connectionString: url });
+const pool = new Pool(pgConnectionConfig(url));
 
 const COLUMNS: [string, (v: string | null) => string | null][] = [
   // Make matters more than the rest: it is the first thing every search filters

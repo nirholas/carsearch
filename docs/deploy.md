@@ -61,6 +61,12 @@ gcloud secrets add-iam-policy-binding carsearch-database-url \
   --role=roles/secretmanager.secretAccessor --project=$PROJECT
 ```
 
+The store verifies the database's TLS certificate. Neon, Supabase and RDS present certificates Node
+already trusts, so nothing else is needed. For a private CA, set `DATABASE_CA_CERT` to the PEM. To
+skip the check on purpose (never in production), put `sslmode=no-verify` in the URL. Any other
+`sslmode` in the URL is ignored: the store applies its own policy, so a `require` in the string
+cannot downgrade verification when `pg` changes what `require` means.
+
 The schema creates itself. `openStore()` runs `schema-pg.sql` on connect, and every statement in it
 is `IF NOT EXISTS`, so the first deploy provisions the tables and later ones are a no-op.
 

@@ -1,5 +1,6 @@
 import { Pool } from 'pg';
 import { attribute, hostOf } from '../src/sources/autotempest.js';
+import { pgConnectionConfig } from '../src/store/pg-ssl.js';
 
 /**
  * Repairs rows credited to a site their own link does not go to.
@@ -24,7 +25,7 @@ import { attribute, hostOf } from '../src/sources/autotempest.js';
 const dryRun = process.argv.includes('--dry-run');
 const url = process.env.DATABASE_URL;
 if (!url) throw new Error('DATABASE_URL is required');
-const pool = new Pool({ connectionString: url });
+const pool = new Pool(pgConnectionConfig(url));
 
 const { rows } = await pool.query<{ id: string; source_id: string; url: string | null; raw: unknown }>(
   'SELECT id, source_id, url, raw FROM listings WHERE url IS NOT NULL',
