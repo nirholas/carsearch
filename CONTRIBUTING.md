@@ -18,6 +18,11 @@ npm install
 npm test
 ```
 
+Three tests drive a real Chromium (`tests/browser-*.test.ts`). They skip with a
+message when no browser is installed. Run `npx playwright install chromium` to
+enable them, and set `CARSEARCH_REQUIRE_BROWSER=1` (as CI should) so a missing
+browser fails the run instead of skipping.
+
 ## Pull requests
 
 - One change per pull request, with a test where the change is testable.

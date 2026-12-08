@@ -37,7 +37,7 @@ npm install
 |---|---|
 | dev | `npm run dev` |
 | build | `npm run build` |
-| test | `npm test` |
+| test | `npm test` (browser tests skip until `npx playwright install chromium`; `CARSEARCH_REQUIRE_BROWSER=1` makes that a failure) |
 | typecheck | `npm run typecheck` |
 | build image | `docker build .` |
 

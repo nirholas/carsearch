@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { browserSkipReason } from './helpers/browser.js';
 import { evaluateInPage, closeBrowser } from '../src/transport/browser.js';
 
 /**
@@ -15,7 +16,7 @@ import { evaluateInPage, closeBrowser } from '../src/transport/browser.js';
  * The assertion is on the symptom that actually mattered, a leaked child
  * process, not on the internal that caused it.
  */
-test('concurrent page requests share one browser and leave no orphan process', async () => {
+test('concurrent page requests share one browser and leave no orphan process', { skip: browserSkipReason }, async () => {
   const results = await Promise.all(
     [1, 2, 3, 4].map((n) =>
       evaluateInPage(

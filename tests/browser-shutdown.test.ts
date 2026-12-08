@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { browserSkipReason } from './helpers/browser.js';
 import { resetContext, closeBrowser, evaluateInPage } from '../src/transport/browser.js';
 
 /**
@@ -11,7 +12,7 @@ import { resetContext, closeBrowser, evaluateInPage } from '../src/transport/bro
  * retries meant three of them. From the outside that is indistinguishable from
  * a hung crawler, which is exactly how it was first misdiagnosed.
  */
-test('a challenge-retired context does not outlive the run', async () => {
+test('a challenge-retired context does not outlive the run', { skip: browserSkipReason }, async () => {
   // A real context, so the drain path is the one under test.
   await evaluateInPage('data:text/html,<p>one</p>', () => document.title, { waitMs: 50 });
 

@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { browserSkipReason } from './helpers/browser.js';
 import { evaluateInPage, closeBrowser } from '../src/transport/browser.js';
 
 /**
@@ -10,7 +11,7 @@ import { evaluateInPage, closeBrowser } from '../src/transport/browser.js';
  * worked. The failure surfaced as specific sources appearing to block us, which
  * is the most expensive kind of bug to chase. This asserts the shim is in place.
  */
-test('an extractor with named inner functions runs inside the page', async () => {
+test('an extractor with named inner functions runs inside the page', { skip: browserSkipReason }, async () => {
   const result = await evaluateInPage(
     'data:text/html,<div class="x">7</div><div class="x">8</div>',
     () => {
