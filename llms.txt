@@ -1,8 +1,8 @@
 # carsearch
 
-> One search across every place a car is listed for sale.
+> One search across every car listing: aggregates marketplaces, dealers and auctions, dedupes by VIN, tracks price history and compares asks with sold prices
 
-carsearch is an open-source repository by nirholas, part of the three.ws ecosystem.
+carsearch is a proprietary, source-visible repository by nirholas, part of the three.ws ecosystem.
 
 ## Docs
 
@@ -15,6 +15,7 @@ carsearch is an open-source repository by nirholas, part of the three.ws ecosyst
 - [What is wired today](https://github.com/nirholas/carsearch/blob/HEAD/README.md#what-is-wired-today)
 - [Architecture](https://github.com/nirholas/carsearch/blob/HEAD/README.md#architecture)
 - [License](https://github.com/nirholas/carsearch/blob/HEAD/README.md#license)
+- [FAQ](https://github.com/nirholas/carsearch/blob/HEAD/README.md#faq)
 - [AGENTS.md](https://github.com/nirholas/carsearch/blob/HEAD/AGENTS.md): guidance for coding agents
 - [Full text for LLMs](https://github.com/nirholas/carsearch/blob/HEAD/llms-full.txt): the README inlined
 

@@ -1,7 +1,33 @@
 {
   "name": "carsearch",
   "version": "0.1.0",
-  "description": "One search across every place a car is listed for sale.",
+  "private": true,
+  "description": "One search across every car listing: aggregates marketplaces, dealers and auctions, dedupes by VIN, tracks price history and compares asking prices with sold prices.",
+  "keywords": [
+    "car-search",
+    "car-listings",
+    "used-cars",
+    "vin",
+    "vin-decoder",
+    "sold-prices",
+    "price-history",
+    "nhtsa",
+    "recalls",
+    "auctions",
+    "aggregator",
+    "typescript",
+    "playwright",
+    "hono"
+  ],
+  "homepage": "https://github.com/nirholas/carsearch#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nirholas/carsearch.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nirholas/carsearch/issues"
+  },
+  "author": "nirholas",
   "license": "UNLICENSED",
   "type": "module",
   "engines": {
@@ -39,7 +65,6 @@
     "tsx": "^4.19.0",
     "typescript": "^5.6.0"
   },
-  "private": true,
   "optionalDependencies": {
     "better-sqlite3": "^11.5.0"
   }

@@ -1,15 +1,20 @@
 # carsearch
 
-> One search across every place a car is listed for sale.
+> One search across every car listing: aggregates marketplaces, dealers and auctions, dedupes by VIN, tracks price history and compares asks with sold prices
 
-# carsearch
+# carsearch: one search across every car listing, with VIN dedup and sold comps
 
-One search across every place a car is listed for sale.
+carsearch is a TypeScript car search engine that aggregates vehicle listings from marketplaces, dealer inventory, auctions and salvage yards, deduplicates them by VIN, tracks price history, and shows what comparable cars **actually sold for** next to what sellers are asking. It ships a CLI, a JSON API and a web UI.
 
-`carsearch` aggregates vehicle listings from marketplaces, dealer inventory, auctions and salvage
-yards, deduplicates them by VIN, normalizes trim and generation from the VIN itself, tracks price
-history over time, and shows what comparable cars **actually sold for** next to what sellers are
-asking.
+```bash
+npm install
+npx playwright install chromium
+npx tsx src/cli.ts search --make porsche --model macan --max-price 40000 --min-year 2016
+npx tsx src/cli.ts comps --make porsche --model macan   # median ask against median sold
+npm run serve                                            # web UI and API on http://localhost:8787
+```
+
+It normalizes trim and generation from the VIN itself and decodes recalls from NHTSA, including the do-not-park flags. The source code is proprietary, see [License](#license).
 
 ## Why this exists
 
@@ -79,6 +84,7 @@ npm run serve      # http://localhost:8787
 | `GET /api/search` | Ranked, deduplicated results. `sort` takes a preset or a blend (`mileage+price`, `mileage:2+price:1`). Every facet is a query parameter. |
 | `GET /api/facets` | Every filterable attribute with its real coverage in the current scope. |
 | `GET /api/market` | The market report for one model: distributions, depreciation curve, trend, backtest, and optionally a valuation for a given mileage. |
+| `GET /api/listing/:id` | One stored listing with its open NHTSA recalls. |
 | `GET /api/comps` | Median ask against median sold, and the spread. |
 | `POST /api/ask` | Plain-English search. Returns the interpretation alongside the results. |
 | `GET /api/auctions` | Live bids and completed sales. |
@@ -128,6 +134,8 @@ mirrored into the sidebar filters where it can be corrected.
 
 ## What is wired today
 
+The nine sources below are the core set.
+
 | Source | Role | Transport | Notes |
 |---|---|---|---|
 | AutoTempest | aggregator | browser | Reaches Carvana and TrueCar, which refuse direct access. Each tile names its origin site, so listings are re-attributed to where the car actually lives. |
@@ -140,8 +148,7 @@ mirrored into the sidebar filters where it can be corrected.
 | NHTSA vPIC | enrichment | fetch | Free VIN decode including the factory generation code. |
 | NHTSA Recalls | enrichment | fetch | Free, including the park-it and park-outside flags. |
 
-The registry in [src/sources/registry.ts](src/sources/registry.ts) tracks 98 sources across 34
-countries. It is deliberately larger than the set of wired adapters: a source recorded as `blocked`
+`src/sources/index.ts` wires 64 adapters in all: the table above plus Craigslist, Carvana, Copart, KBB, Hemmings, Collecting Cars, Mecum, RM Sotheby's, Gooding, PCarMarket, PistonHeads, AutoScout24, a set of dealer-group sites and several regional marketplaces. The registry in [src/sources/registry.ts](src/sources/registry.ts) tracks 133 sources across 34 countries. It is deliberately larger than the set of wired adapters: a source recorded as `blocked`
 is a measurement, and it stops the next person re-testing it blindly or mistaking a known gap for an
 oversight.
 
@@ -183,6 +190,35 @@ The recurring failure mode in this category is not an error, it is a plausible w
   median of a listing's own peer group instead.
 - Auction sites list memorabilia. A full-scale display model sold for $2,700 and parsed as a real car.
 - Rejects are stored with a reason rather than dropped, because silent filtering hides parser rot.
+
+## FAQ
+
+### What is carsearch?
+A TypeScript search engine for used and enthusiast cars. It crawls many listing sites, merges the same car into one result by VIN, keeps a price history for each listing, and compares asking prices with completed-sale prices.
+
+### Which sites does it search?
+`npx tsx src/cli.ts sources` prints every source in the registry and which adapters are wired. 64 adapters are wired, including AutoTempest, Cars.com, CarMax, CarGurus, Bring a Trailer, Cars & Bids, Craigslist, Copart, Hemmings, Mecum, Barrett-Jackson and several international marketplaces.
+
+### How does it deduplicate listings?
+By VIN where a source publishes one, and by the matching rules in `src/core/` where it does not. CarMax is the one source that puts VINs in its listing markup, so it dedupes exactly.
+
+### Where do the sold prices come from?
+From completed auctions on sources such as Bring a Trailer, Cars & Bids and Barrett-Jackson. `carsearch comps` and `GET /api/comps` report the median ask against the median sold price and the spread.
+
+### Can I search in plain English?
+Yes: `npx tsx src/cli.ts ask "an old g wagon"` or `POST /api/ask`. A pattern parser handles common searches with no API key. Set `ANTHROPIC_API_KEY` to let Claude handle sentences the patterns cannot parse.
+
+### Does it need a database?
+No for local use: it stores listings and price history in SQLite. Production uses Postgres when `DATABASE_URL` is set, because price history can only be accumulated and must survive deploys. See [docs/deploy.md](docs/deploy.md).
+
+### What does it need installed?
+Node `^22.20.0` or `>=24.5.0` and Playwright's Chromium, since most adapters drive a real browser. Other adapters use plain HTTP.
+
+### Is it open source?
+No. It is proprietary and source-visible only. See [License](#license).
+
+### Can I use it with Claude Code?
+Yes. The repo includes a Claude Code plugin (`plugins/carsearch`) with a market-search skill that calls the CLI and API.
 
 ## License
 

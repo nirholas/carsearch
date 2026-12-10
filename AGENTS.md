@@ -4,7 +4,7 @@ Operating notes for AI coding agents (Claude Code, Codex, Cursor, Copilot and ot
 
 ## What this repository is
 
-One search across every place a car is listed for sale.
+carsearch is a TypeScript car search engine. Source adapters in `src/sources/` crawl listing sites (plain HTTP or Playwright Chromium), `src/core/` normalizes and dedupes by VIN, `src/store/` keeps listings and price history in SQLite or Postgres (`DATABASE_URL`), and `src/api/server.ts` serves the Hono JSON API and the UI in `web/`. The code is proprietary: do not copy it elsewhere.
 
 - Source: https://github.com/nirholas/carsearch
 - Primary language: TypeScript
@@ -12,23 +12,24 @@ One search across every place a car is listed for sale.
 
 ## Repository layout
 
-- `data/`
-- `docs/`
-- `scripts/`
-- `src/`
-- `tests/`
-- `web/`
-- `README.md`
-- `LICENSE`
-- `package.json`
-- `Dockerfile`
+- `src/cli.ts`: the `carsearch` CLI (`sources`, `probe`, `search`, `comps`, `vin`, `recalls`, `ask`)
+- `src/sources/`: `registry.ts` (every known source, 133) and `index.ts` (the 64 wired adapters)
+- `src/core/`, `src/transport/`, `src/enrich/`, `src/store/`, `src/nl/`, `src/api/`
+- `web/`: the UI the server serves
+- `tests/`: `node --test` suite with fixtures in `tests/helpers`
+- `scripts/`: backfills, probes and deploy checks
+- `docs/`: ranking, facets, market data, source survey, deploy, roadmap
+- `plugins/carsearch/`: Claude Code plugin with the `car-market-search` skill
 
 Tests live in `tests/`. Add or update a test next to the code you change.
 
 ## Setup
 
+Node `^22.20.0 || >=24.5.0`.
+
 ```bash
 npm install
+npx playwright install chromium   # browser-transport adapters and browser tests
 ```
 
 ## Commands
