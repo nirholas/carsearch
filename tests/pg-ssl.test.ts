@@ -1,4 +1,4 @@
-import { test } from 'node:test';
+import { test, mock } from 'node:test';
 import assert from 'node:assert/strict';
 import pg from 'pg';
 import { pgConnectionConfig } from '../src/store/pg-ssl.js';
@@ -53,4 +53,18 @@ test('other query parameters are kept when sslmode is removed', () => {
     'postgresql://u:p@h/db?application_name=carsearch',
   );
   assert.equal(pgConnectionConfig('postgresql://u:p@h/db?a=1&sslmode=require', {}).connectionString, 'postgresql://u:p@h/db?a=1');
+});
+
+test('opting out of verification is announced in the log, verifying is silent', async () => {
+  const warn = mock.method(console, 'warn', () => {});
+  try {
+    await new PostgresStore('postgresql://u:p@db.example.com/cars?sslmode=no-verify').close();
+    assert.equal(warn.mock.callCount(), 1);
+    assert.match(String(warn.mock.calls[0].arguments[0]), /NOT being verified/);
+
+    await new PostgresStore('postgresql://u:p@db.example.com/cars').close();
+    assert.equal(warn.mock.callCount(), 1);
+  } finally {
+    warn.mock.restore();
+  }
 });

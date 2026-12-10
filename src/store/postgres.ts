@@ -27,10 +27,14 @@ export class PostgresStore implements CarStore {
   private pool: pg.Pool;
 
   constructor(connectionString: string) {
+    const connection = pgConnectionConfig(connectionString);
+    if (connection.ssl && !connection.ssl.rejectUnauthorized) {
+      console.warn('[store] sslmode=no-verify: the Postgres server certificate is NOT being verified. Set DATABASE_CA_CERT or remove no-verify outside local testing.');
+    }
     this.pool = new pg.Pool({
-      // The server certificate is verified; see pg-ssl.ts for the private-CA
-      // and opt-out settings.
-      ...pgConnectionConfig(connectionString),
+      // The server certificate is verified unless the URL opts out; see
+      // pg-ssl.ts for the private-CA and opt-out settings.
+      ...connection,
       max: 10,
       idleTimeoutMillis: 30000,
     });
