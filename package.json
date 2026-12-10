@@ -5,7 +5,7 @@
   "license": "UNLICENSED",
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": "^22.20.0 || >=24.5.0"
   },
   "bin": {
     "carsearch": "./dist/cli.js"
