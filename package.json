@@ -49,20 +49,20 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.124.0",
-    "@hono/node-server": "^2.1.6",
+    "@hono/node-server": "^2.1.11",
     "commander": "^12.1.0",
     "hono": "^4.13.18",
-    "impit": "^0.14.5",
+    "impit": "^0.14.10",
     "p-limit": "^6.1.0",
-    "pg": "^8.23.0",
-    "playwright": "1.63.0",
+    "pg": "^8.23.1",
+    "playwright": "1.65.2",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/better-sqlite3": "^7.6.11",
     "@types/node": "^22.7.0",
     "@types/pg": "^8.23.1",
-    "tsx": "^4.19.0",
+    "tsx": "^4.23.15",
     "typescript": "^5.6.0"
   },
   "optionalDependencies": {
