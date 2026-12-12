@@ -48,7 +48,7 @@
     "docker:build": "docker build -t carsearch-web -f Dockerfile ."
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.124.0",
+    "@anthropic-ai/sdk": "^1.19.0",
     "@hono/node-server": "^2.1.11",
     "commander": "^12.1.0",
     "hono": "^4.13.18",
