@@ -66,6 +66,6 @@
     "typescript": "^7.0.2"
   },
   "optionalDependencies": {
-    "better-sqlite3": "^11.5.0"
+    "better-sqlite3": "^13.2.0"
   }
 }
