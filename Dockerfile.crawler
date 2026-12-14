@@ -5,14 +5,14 @@
 # open by it. Cloud Run Jobs also get a real timeout, a retry policy and a
 # completion status, which a background task fired from an HTTP handler does not.
 
-FROM mcr.microsoft.com/playwright:v1.63.0-noble AS build
+FROM mcr.microsoft.com/playwright:v1.66.0-noble AS build
 WORKDIR /app
 COPY package.json package-lock.json tsconfig.json ./
 RUN npm ci --omit=optional
 COPY src ./src
 RUN npx tsc -p tsconfig.json && cp src/store/*.sql dist/store/
 
-FROM mcr.microsoft.com/playwright:v1.63.0-noble
+FROM mcr.microsoft.com/playwright:v1.66.0-noble
 WORKDIR /app
 ENV NODE_ENV=production
 COPY package.json package-lock.json ./
