@@ -51,7 +51,7 @@
     "@anthropic-ai/sdk": "^1.19.0",
     "@hono/node-server": "^2.1.11",
     "commander": "^12.1.0",
-    "hono": "^4.13.18",
+    "hono": "^5.0.1",
     "impit": "^0.14.10",
     "p-limit": "^7.3.3",
     "pg": "^8.23.1",
