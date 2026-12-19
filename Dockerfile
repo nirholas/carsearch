@@ -10,7 +10,7 @@
 # `npm run check:pins` fails the build when they drift.
 
 # ---- build stage: compile TypeScript, then throw the toolchain away ----------
-FROM mcr.microsoft.com/playwright:v1.66.0-noble AS build
+FROM mcr.microsoft.com/playwright:v1.66.1-noble AS build
 
 WORKDIR /app
 COPY package.json package-lock.json tsconfig.json ./
@@ -25,7 +25,7 @@ RUN npx tsc -p tsconfig.json
 RUN cp src/store/*.sql dist/store/
 
 # ---- runtime stage ----------------------------------------------------------
-FROM mcr.microsoft.com/playwright:v1.66.0-noble
+FROM mcr.microsoft.com/playwright:v1.66.1-noble
 
 WORKDIR /app
 ENV NODE_ENV=production
